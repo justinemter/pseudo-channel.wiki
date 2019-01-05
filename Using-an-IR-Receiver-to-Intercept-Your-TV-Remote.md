@@ -23,16 +23,6 @@ Very little needs to be done to get the most basic usage working. Toward the end
 #include <lirc/lirc_client.h>
 #include <time.h>
  
-void flipLED (int led);
- 
-//The WiringPi pin numbers used by our LEDs
-#define LED1 4
-#define LED2 5
-#define LED3 6
- 
-#define ON 1
-#define OFF 0
- 
 int main(int argc, char *argv[])
 {
         struct lirc_config *config;
@@ -46,10 +36,6 @@ int main(int argc, char *argv[])
         //Initiate WiringPi and set WiringPi pins 4, 5 & 6 (GPIO 23, 24 & 25) to output. These are the pins the LEDs are connected to.
         if (wiringPiSetup () == -1)
             exit (1) ;
- 
-        pinMode (LED1, OUTPUT);
-        pinMode (LED2, OUTPUT);
-        pinMode (LED3, OUTPUT);
  
         //Initiate LIRC. Exit on failure
         if(lirc_init("lirc",1)==-1)
@@ -68,68 +54,67 @@ int main(int argc, char *argv[])
                                 if (millis() - buttonTimer  > 400){
                                         if(strstr (code,"KEY_CHANNELUP")){
                                                 printf("MATCH on KEY_CHANNELUP\n");
-                                                //flipLED(LED1); //<-- commented original code out
                                                 system("cd /home/pi/channels && ./channelup.sh");
                                                 buttonTimer = millis();
                                         }
                                         if(strstr (code,"KEY_CHANNELDOWN")){
                                                 printf("MATCH on KEY_CHANNELDOWN\n");
-                                                //flipLED(LED1); //<-- commented original code out
                                                 system("cd /home/pi/channels && ./channeldown.sh");
                                                 buttonTimer = millis();
                                         }
                                         if(strstr (code,"KEY_STOP")){
                                                 printf("MATCH on KEY_STOP\n");
-                                                //flipLED(LED1); //<-- commented original code out
                                                 system("cd /home/pi/channels && ./stop-all-channels.sh");
                                                 buttonTimer = millis();
                                         }
                                         if(strstr (code,"KEY_PLAY")){
                                                 printf("MATCH on KEY_PLAY\n");
-                                                //flipLED(LED1); //<-- commented original code out
                                                 system("cd /home/pi/channels && ./manual.sh 01");
                                                 buttonTimer = millis();
                                         }
                                         if(strstr (code,"KEY_1")){
                                                 printf("MATCH on KEY_1\n");
-                                                //flipLED(LED1); //<-- commented original code out
                                                 system("cd /home/pi/channels && ./manual.sh 01");
                                                 buttonTimer = millis();
                                         }
                                         if(strstr (code,"KEY_2")){
                                                 printf("MATCH on KEY_2\n");
-                                                //flipLED(LED1); //<-- commented original code out
                                                 system("cd /home/pi/channels && ./manual.sh 02");
                                                 buttonTimer = millis();
                                         }
                                         if(strstr (code,"KEY_3")){
                                                 printf("MATCH on KEY_3\n");
-                                                //flipLED(LED1); //<-- commented original code out
                                                 system("cd /home/pi/channels && ./manual.sh 03");
                                                 buttonTimer = millis();
                                         }
                                         if(strstr (code,"KEY_4")){
                                                 printf("MATCH on KEY_4\n");
-                                                //flipLED(LED1); //<-- commented original code out
                                                 system("cd /home/pi/channels && ./manual.sh 04");
                                                 buttonTimer = millis();
                                         }
                                         if(strstr (code,"KEY_5")){
                                                 printf("MATCH on KEY_5\n");
-                                                //flipLED(LED1); //<-- commented original code out
                                                 system("cd /home/pi/channels && ./manual.sh 05");
                                                 buttonTimer = millis();
                                         }
                                         if(strstr (code,"KEY_6")){
                                                 printf("MATCH on KEY_6\n");
-                                                //flipLED(LED1); //<-- commented original code out
                                                 system("cd /home/pi/channels && ./manual.sh 06");
                                                 buttonTimer = millis();
                                         }
                                         if(strstr (code,"KEY_7")){
                                                 printf("MATCH on KEY_7\n");
-                                                //flipLED(LED1); //<-- commented original code out
                                                 system("cd /home/pi/channels && ./manual.sh 07");
+                                                buttonTimer = millis();
+                                        }
+                                        if(strstr (code,"KEY_8")){
+                                                printf("MATCH on KEY_8\n");
+                                                system("cd /home/pi/channels && ./manual.sh 08");
+                                                buttonTimer = millis();
+                                        }
+                                        if(strstr (code,"KEY_9")){
+                                                printf("MATCH on KEY_9\n");
+                                                system("cd /home/pi/channels && ./manual.sh 09");
                                                 buttonTimer = millis();
                                         }
                                 }
