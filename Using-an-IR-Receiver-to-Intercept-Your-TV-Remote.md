@@ -131,4 +131,4 @@ int main(int argc, char *argv[])
 }
 ```
 
-After completing the tutorial linked above and altering the `example.c` code to trigger the `pseudo-channel/startstop.sh` script, we have successfully triggered the start/stop of PseudoChannel.py using our TV remote. Although this is nice on its own to serve as a power saving option (to be able and turn off the playback of the channel when not being watched), it is best used when using the multi-channel configuration. More on this later. 
+After completing the tutorial linked above and altering the `example.c` code to trigger the corresponding bash scripts, we have successfully set up multi-channel PseudoChannel.py using our TV remote. This is also useful for power-saving by hitting the "stop" button on your remote to stop any playing channel as mapped in the code. 
