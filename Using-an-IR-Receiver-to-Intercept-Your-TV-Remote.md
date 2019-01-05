@@ -12,7 +12,7 @@ http://ozzmaker.com/how-to-control-the-gpio-on-a-raspberry-pi-with-an-ir-remote/
 
 ## Altering the "ozzmaker.com" tutorial C code.
 
-Very little needs to be done to get the most basic usage working. Toward the end of the above tutorial, you finally create an `example.c` file that is the executable used to trigger LED's to turn on with your TV remote buttons. Rather than calling my file `example.c` as it is in the tut, I chose to call it `pseudo-remote.c` and added some minor changes to make it work with my application. Here I am simply mapping the "play" button on my TV remote to trigger the `startstop.sh` script that is located in the single `pseudo-channel/` directory (you could setup multiple channels but more on this in a different tutorial). From there you can use this method to set up multiple channels or various use-cases to map different remote buttons to different scripts, etc.
+Very little needs to be done to get the most basic usage working. Toward the end of the above tutorial, you finally create an `example.c` file that is the executable used to trigger LED's to turn on with your TV remote buttons. Rather than calling my file `example.c` as it is in the tut, I chose to call it `pseudo-remote.c` and added some minor changes to make it work with my application. Here I am mapping the "play", "stop", "channel up", "channel down", "1-7" buttons on my TV remote to trigger the corresponding bash scripts for multi-channel functionality.
 
 ```C
 #include <wiringPi.h>
