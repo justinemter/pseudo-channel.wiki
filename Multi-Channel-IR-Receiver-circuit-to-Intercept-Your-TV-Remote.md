@@ -134,9 +134,9 @@ int main(int argc, char *argv[])
 
 In the above example, we used the Raspberry Pi as both the IR circuit & PseudoChannel Controller. This works fine except that my Raspberry Pi nano is too slow for me and takes ~20 to ~25 seconds to change channels. Using a faster machine to run PseudoChannel can help reduce this speed from ~20 seconds to as little as 5 seconds when switching channels. So to continue with this solution, we'll continue to use the Pi as our IR circuit for capturing the TV remote buttons but forward the commands to a separate machine using curl to send URL params to a simple PHP file. Below are both the updated C file to capture the TV remote buttons/send GET requests to another server hosting our multi-channel PseudoChannel controller, and the new index.php file to capture the URL params. 
 
-### Setup a VM or a beefier machine to act as your multi-channel PseudoChannel controller as per the main README for this app and the [multi-channel README](https://github.com/justinemter/pseudo-channel/tree/master/multi-channel-bash-scripts). 
+*Setup a VM or a beefier machine to act as your multi-channel PseudoChannel controller as per the main README for this app and the [multi-channel README](https://github.com/justinemter/pseudo-channel/tree/master/multi-channel-bash-scripts). 
 
-1) Create an `index.php` file in the `/channels` dir (where the multi-channel bash scripts reside). This file simply parses URL params and triggers the corresponding bash script. Add this code to the newly created .php file:
+1) Create an `index.php` file in the `/channels` dir (where the multi-channel bash scripts reside). This file simply parses URL params and triggers the corresponding bash script. Add this code to the newly created .php file (Update `/home/justin/channels/` to your `channels` dir location):
 
 ```PHP
 <?php
